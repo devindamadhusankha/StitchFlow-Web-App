@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitchflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ece8df;
+      --text-dark: #3a3228;
+      --text-mid: #7a6f62;
+      --text-light: #b0a594;
+      --accent: #c8a97e;
+      --accent-deep: #9c7a52;
+      --white: #faf8f4;
+      --card-bg: #f5f1ea;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(236, 232, 223, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(176, 165, 148, 0.25);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      text-shadow: 2px 3px 6px rgba(0,0,0,0.08), -1px -1px 3px rgba(255,255,255,0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-dark); }
+
+    .nav-cta {
+      background: var(--text-dark);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 500 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--accent-deep) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(200,169,126,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(176,165,148,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      border: 1px solid var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      /* embossed / debossed effect matching logo */
+      text-shadow:
+        2px 4px 8px rgba(0,0,0,0.1),
+        -1px -1px 3px rgba(255,255,255,0.7);
+      animation: fadeUp 0.7s 0.15s ease both;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-deep);
+    }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      max-width: 500px;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.28s ease both;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(58,50,40,0.18);
+    }
+    .btn-primary:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(156,122,82,0.28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-mid);
+      padding: 0.85rem 2.2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      border: 1px solid var(--text-light);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--text-mid);
+      color: var(--text-dark);
+    }
+
+    /* ─── SCROLL HINT ─── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-light);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 0.8s ease both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-light), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ─── FEATURES ─── */
+    .features {
+      padding: 7rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--text-dark);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 4rem;
+      max-width: 520px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(176,165,148,0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(58,50,40,0.1);
+    }
+    .feature-card:hover::after { opacity: 1; }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ─── SHOWCASE ─── */
+    .showcase {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 7rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,169,126,0.12) 0%, transparent 65%);
+    }
+
+    .showcase-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .showcase-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .showcase h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .showcase p {
+      font-size: 1rem;
+      color: rgba(250,248,244,0.65);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .stat { }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(250,248,244,0.5);
+      margin-top: 0.2rem;
+    }
+
+    .mock-card {
+      background: rgba(250,248,244,0.06);
+      border: 1px solid rgba(250,248,244,0.1);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .mock-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+    .mock-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    }
+    .mock-name { font-size: 0.85rem; font-weight: 500; }
+    .mock-role { font-size: 0.72rem; color: rgba(250,248,244,0.45); }
+
+    .mock-bar-label {
+      font-size: 0.72rem;
+      color: rgba(250,248,244,0.45);
+      margin-bottom: 0.5rem;
+    }
+    .mock-bar-wrap {
+      background: rgba(250,248,244,0.08);
+      border-radius: 100px;
+      height: 6px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .mock-bar {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), #e8c89a);
+      animation: barGrow 1.5s ease both;
+    }
+
+    .mock-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+    .mock-tag {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      background: rgba(200,169,126,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(200,169,126,0.25);
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonials {
+      padding: 7rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonials .section-title { margin: 0 auto 3rem; text-align: center; }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .test-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(176,165,148,0.3);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .test-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .test-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-deep), var(--text-light));
+      flex-shrink: 0;
+    }
+    .test-name { font-size: 0.85rem; font-weight: 500; color: var(--text-dark); }
+    .test-role { font-size: 0.75rem; color: var(--text-mid); }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: 'stitchflow';
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(6rem, 18vw, 18rem);
+      color: rgba(176,165,148,0.08);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+
+    .cta-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-section p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .cta-section .btn-primary {
+      position: relative;
+      font-size: 1rem;
+      padding: 1rem 2.8rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(176,165,148,0.3);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.07), -1px -1px 2px rgba(255,255,255,0.6);
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+    }
+    .footer-links a:hover { color: var(--text-dark); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    @keyframes barGrow {
+      from { width: 0; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .features { padding: 5rem 1.5rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .showcase { padding: 5rem 1.5rem; }
+      .showcase-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonials { padding: 5rem 1.5rem; }
+      .test-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1.2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">stitchflow</div>
+    <ul class="nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Workflow automation, reimagined</div>
+    <h1 class="hero-title">Every thread,<br /><em>perfectly placed.</em></h1>
+    <p class="hero-sub">Stitchflow weaves your tools, teams, and tasks into one seamless fabric — no knots, no tangles.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Start for free</button>
+      <button class="btn-ghost">See how it works →</button>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <p class="section-label">What we do</p>
+    <h2 class="section-title">Built for teams that move fast and think deep.</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧵</div>
+        <h3>Seamless Integration</h3>
+        <p>Connect your existing tools in minutes. Stitchflow works with what you already have, not against it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-time Sync</h3>
+        <p>Changes propagate instantly across every connected surface. Your team always sees the same picture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Role-based Access</h3>
+        <p>Granular permissions ensure everyone sees exactly what they should — nothing more, nothing less.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Smart Analytics</h3>
+        <p>Understand where work slows down. Surface bottlenecks before they become blockers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Automation</h3>
+        <p>Let intelligent workflows handle the repetitive work so your team can focus on what matters.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Lightweight & Fast</h3>
+        <p>No bloat. No steep learning curves. A product that respects your time and your team's attention.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="showcase">
+    <div class="showcase-inner">
+      <div>
+        <p class="showcase-label">Results that speak</p>
+        <h2>Less friction.<br />More flow.</h2>
+        <p>Teams using Stitchflow spend less time coordinating and more time creating. The fabric of your work becomes visible, manageable, and beautiful.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">3×</div>
+            <div class="stat-label">Faster onboarding</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">68%</div>
+            <div class="stat-label">Less tool-switching</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">Uptime SLA</div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-header">
+          <div class="mock-avatar"></div>
+          <div>
+            <div class="mock-name">Priya Mendis</div>
+            <div class="mock-role">Head of Operations · Colombo</div>
+          </div>
+        </div>
+        <div class="mock-bar-label">Workflow completion</div>
+        <div class="mock-bar-wrap"><div class="mock-bar" style="width:88%"></div></div>
+        <div class="mock-bar-label">Team sync health</div>
+        <div class="mock-bar-wrap"><div class="mock-bar" style="width:72%; animation-delay:0.3s"></div></div>
+        <div class="mock-bar-label">Automation coverage</div>
+        <div class="mock-bar-wrap"><div class="mock-bar" style="width:61%; animation-delay:0.6s"></div></div>
+        <div class="mock-tags">
+          <span class="mock-tag">HR Onboarding</span>
+          <span class="mock-tag">IT Provisioning</span>
+          <span class="mock-tag">Finance</span>
+          <span class="mock-tag">+4 more</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <p class="section-label">From our users</p>
+    <h2 class="section-title">People who switched, stayed.</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <p class="test-quote">"Stitchflow replaced three different tools for us. The integration layer is genuinely magical."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #9c7a52, #c8a97e);"></div>
+          <div>
+            <div class="test-name">Arun Karunaratne</div>
+            <div class="test-role">CTO, Wavefront Labs</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <p class="test-quote">"Our ops team was skeptical. Within a week they were evangelists. The learning curve is basically zero."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #b0a594, #7a6f62);"></div>
+          <div>
+            <div class="test-name">Dilini Fernando</div>
+            <div class="test-role">VP Operations, Neon Collective</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to flow?</h2>
+    <p>Join thousands of teams who've untangled their work with Stitchflow.</p>
+    <button class="btn-primary">Start your free trial</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">stitchflow</div>
+    <p>© 2026 Stitchflow. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
